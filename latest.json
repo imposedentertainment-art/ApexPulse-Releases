@@ -1,8 +1,8 @@
 {
-  "version": "2.1.0",
-  "versionCode": 22,
+  "version": "2.2.0",
+  "versionCode": 23,
   "minimumVersion": "1.2.1",
-  "downloadUrl": "https://github.com/imposedentertainment-art/ApexPulse-Releases/releases/download/v2.1.0/ApexPulse-2.1.0.apk",
-  "sha256": "9109c73984c4d8b5c69dc6ab5a67b0345921c0aba849806bb44bc039ef0d5160",
-  "releaseNotes": "ApexPulse 2.1.0: Persistent wireless race display with in-app QR pairing and scanning, NFC tag and phone-to-phone HCE pairing, direct Bluetooth telemetry, independent external TV dashboard, and configurable TV widgets. Existing LAN URL Copy/Share remains available."
+  "downloadUrl": "https://github.com/imposedentertainment-art/ApexPulse-Releases/releases/download/v2.2.0/ApexPulse-2.2.0.apk",
+  "sha256": "5b5704077e325be54ff9d29d38d79fee7712e61898d6cc8561e9553bda7b6463",
+  "releaseNotes": "ApexPulse 2.2.0: In-app release checking and verified APK installation, alongside simulator telemetry, the MFD and external cockpit features."
 }
