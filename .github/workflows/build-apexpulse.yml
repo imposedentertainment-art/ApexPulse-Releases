@@ -1,3 +1,4 @@
+# Rebuild 2.1.0 from private main after wireless display pairing, HCE and TV output changes.
 # Rebuild 2.0.2 from the latest private ApexPulse main after discoverability fixes.
 # Publish ApexPulse releases after their production-signed candidates pass hosted verification.
 # 1.9.0 promotion: retry hosted verification after MFD diagnostics regression updates.
