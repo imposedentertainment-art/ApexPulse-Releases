@@ -1,8 +1,8 @@
 {
-  "version": "2.0.0",
-  "versionCode": 19,
+  "version": "2.0.1",
+  "versionCode": 20,
   "minimumVersion": "1.2.1",
-  "downloadUrl": "https://github.com/imposedentertainment-art/ApexPulse-Releases/releases/download/v2.0.0/ApexPulse-2.0.0.apk",
-  "sha256": "9827caa67aab3e975dd50d3859553248f30c4afcec6fdca657153ead2ba43160",
-  "releaseNotes": "ApexPulse 2.0.0: local second-screen cockpit, telemetry replay, tyre/brake engineering analysis, optional race-engineer voice alerts, recorded race-control timeline and measured driver progression. Real-game and physical-device acceptance remain separate validation requirements."
+  "downloadUrl": "https://github.com/imposedentertainment-art/ApexPulse-Releases/releases/download/v2.0.1/ApexPulse-2.0.1.apk",
+  "sha256": "545d48c97eb3c5114121f6d7e74577ba8ff137e2efa942e3d3c99a8af990b381",
+  "releaseNotes": "ApexPulse 2.0.1: Home-screen second-screen controls, shareable session and driver statistics, and expanded live MFD diagnostics."
 }
