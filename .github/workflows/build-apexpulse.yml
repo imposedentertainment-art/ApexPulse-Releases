@@ -56,7 +56,7 @@ on:
       release_notes:
         description: Release notes (used only when publishing)
         required: false
-        default: "ApexPulse 2.0.1: Home-screen local second-screen controls, shareable session and driver statistics, and expanded live MFD diagnostics. Existing 2.0.0 telemetry analysis features are retained."
+        default: "ApexPulse 2.2.0: In-app release checking and verified APK installation. Downloaded updates are checked against the published SHA-256, package identity, version and installed signing certificate before Android opens its installer."
         type: string
 
 permissions:
@@ -274,7 +274,7 @@ jobs:
           SOURCE_REF: ${{ inputs.source_ref || 'main' }}
         run: |
           set -euo pipefail
-          RELEASE_NOTES="${RELEASE_NOTES:-ApexPulse $VERSION: Home-screen second-screen controls, shareable session and driver statistics, and expanded live MFD diagnostics.}"
+          RELEASE_NOTES="${RELEASE_NOTES:-ApexPulse $VERSION: In-app release checking and verified APK installation, alongside simulator telemetry, the MFD and external cockpit features.}"
           [[ "$SOURCE_REF" == "main" ]] || { echo "::error::Publishing is only allowed from the private source repository's main branch."; exit 1; }
           CURRENT_CODE="$(jq -r '.versionCode // 0' latest.json)"
           CURRENT_VERSION="$(jq -r '.version // "0.0.0"' latest.json)"
