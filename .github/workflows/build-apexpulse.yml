@@ -48,7 +48,7 @@ on:
       release_notes:
         description: Release notes (used only when publishing)
         required: false
-        default: "ApexPulse 1.7.0: landscape race cockpit, 24-segment rev display and MFD redesign."
+        default: "ApexPulse 1.7.1: full motorsport cockpit rebuild and GT7 car-specific shift lights."
         type: string
 
 permissions:
@@ -354,7 +354,7 @@ jobs:
           SOURCE_REF: ${{ inputs.source_ref || 'main' }}
         run: |
           set -euo pipefail
-          RELEASE_NOTES="${RELEASE_NOTES:-ApexPulse $VERSION: landscape race cockpit, 24-segment rev display and MFD redesign.}"
+          RELEASE_NOTES="${RELEASE_NOTES:-ApexPulse $VERSION: full motorsport cockpit rebuild and GT7 car-specific shift lights.}"
           [[ "$SOURCE_REF" == "main" ]] || { echo "::error::Publishing is only allowed from the private source repository's main branch."; exit 1; }
           CURRENT_CODE="$(jq -r '.versionCode // 0' latest.json)"
           CURRENT_VERSION="$(jq -r '.version // "0.0.0"' latest.json)"
