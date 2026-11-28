@@ -1,8 +1,8 @@
 {
-  "version": "1.6.1",
-  "versionCode": 11,
+  "version": "1.6.2",
+  "versionCode": 12,
   "minimumVersion": "1.2.1",
-  "downloadUrl": "https://github.com/imposedentertainment-art/ApexPulse-Releases/releases/download/v1.6.1/ApexPulse-1.6.1.apk",
-  "sha256": "f3b2c7cf4c1bbd974e8d032a6173684db15704ead24260da5914645d7f7d8d87",
-  "releaseNotes": "ApexPulse 1.6.1: verified maintenance update, one-tap in-app updates, and faster release discovery."
+  "downloadUrl": "https://github.com/imposedentertainment-art/ApexPulse-Releases/releases/download/v1.6.2/ApexPulse-1.6.2.apk",
+  "sha256": "3afc2fb1435ec47a3739a1fb6d777fbdf6995620c20fb04709d3360de921ad74",
+  "releaseNotes": "ApexPulse 1.6.2: verified maintenance update, one-tap in-app updates, and faster release discovery."
 }
