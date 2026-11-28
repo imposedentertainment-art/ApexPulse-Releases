@@ -51,7 +51,7 @@ on:
       release_notes:
         description: Release notes (used only when publishing)
         required: false
-        default: "ApexPulse 1.9.0: simulator recovery, persisted manual devices, validated telemetry channels, safer session analysis, updater integrity checks and cockpit reliability improvements. Real-game capture and physical-device validation remain separate acceptance requirements."
+        default: "ApexPulse 2.0.0: local second-screen cockpit, telemetry replay, tyre/brake engineering analysis, optional race-engineer voice alerts, session race-control timeline and measured driver progression. Real-game and physical-device acceptance remain separate validation requirements."
         type: string
 
 permissions:
