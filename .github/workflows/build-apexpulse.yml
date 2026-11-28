@@ -1,3 +1,4 @@
+# Hosted production build requested after ApexPulse 1.6.2 was promoted to source main.
 name: Build and publish ApexPulse
 # Scheduled checks publish only after private ApexPulse main advances its app version.
 # Build and publish the promoted ApexPulse 1.5.0 app update.
