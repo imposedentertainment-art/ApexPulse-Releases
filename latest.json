@@ -1,8 +1,8 @@
 {
-  "version": "1.9.0",
-  "versionCode": 18,
+  "version": "2.0.0",
+  "versionCode": 19,
   "minimumVersion": "1.2.1",
-  "downloadUrl": "https://github.com/imposedentertainment-art/ApexPulse-Releases/releases/download/v1.9.0/ApexPulse-1.9.0.apk",
-  "sha256": "8bf1aa7625b28d3efb0e74c5da92e634f1d0be365e99a878f76836ef7816b102",
-  "releaseNotes": "ApexPulse 1.9.0: simulator recovery, telemetry validation, safer session analysis and reliability improvements."
+  "downloadUrl": "https://github.com/imposedentertainment-art/ApexPulse-Releases/releases/download/v2.0.0/ApexPulse-2.0.0.apk",
+  "sha256": "9827caa67aab3e975dd50d3859553248f30c4afcec6fdca657153ead2ba43160",
+  "releaseNotes": "ApexPulse 2.0.0: simulator recovery, telemetry validation, safer session analysis and reliability improvements."
 }
