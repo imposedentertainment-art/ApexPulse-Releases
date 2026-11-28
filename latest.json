@@ -1,8 +1,8 @@
 {
-  "version": "1.6.2",
-  "versionCode": 12,
+  "version": "1.7.0",
+  "versionCode": 13,
   "minimumVersion": "1.2.1",
-  "downloadUrl": "https://github.com/imposedentertainment-art/ApexPulse-Releases/releases/download/v1.6.2/ApexPulse-1.6.2.apk",
-  "sha256": "3afc2fb1435ec47a3739a1fb6d777fbdf6995620c20fb04709d3360de921ad74",
-  "releaseNotes": "ApexPulse 1.6.2: verified maintenance update, one-tap in-app updates, and faster release discovery."
+  "downloadUrl": "https://github.com/imposedentertainment-art/ApexPulse-Releases/releases/download/v1.7.0/ApexPulse-1.7.0.apk",
+  "sha256": "65ff102061de839b86603975df5fa0c1bf1ad55e5b8a42022cb4cefbe9dcc513",
+  "releaseNotes": "ApexPulse 1.7.0: landscape race cockpit, 24-segment rev display and MFD redesign."
 }
