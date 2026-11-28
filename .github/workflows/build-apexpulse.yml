@@ -28,7 +28,7 @@ name: Build and publish ApexPulse
 on:
   # Start promptly after workflow config updates, but only build when a newer source version exists.
   push:
-    branches: [main]
+    branches: [main, "feature/**"]
     paths:
       - ".github/workflows/build-apexpulse.yml"
   # Poll the private source repository at GitHub's shortest supported schedule interval.
@@ -75,8 +75,8 @@ jobs:
         env:
           SOURCE_TOKEN: ${{ secrets.APEXPULSE_SOURCE_TOKEN }}
           SIGNING_KEYSTORE_B64: ${{ secrets.APEXPULSE_SIGNING_KEYSTORE_B64 }}
-          SOURCE_REF: ${{ inputs.source_ref || 'main' }}
-          PUBLISH_RELEASE: ${{ inputs.publish_release }}
+          SOURCE_REF: ${{ inputs.source_ref || github.ref_name || 'main' }}
+          PUBLISH_RELEASE: ${{ inputs.publish_release || (github.event_name == 'schedule' || (github.event_name == 'push' && github.ref == 'refs/heads/main')) }}
         run: |
           set -euo pipefail
           if [[ -z "$SOURCE_TOKEN" ]]; then
@@ -113,7 +113,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           repository: imposedentertainment-art/ApexPulse
-          ref: ${{ inputs.source_ref || 'main' }}
+          ref: ${{ inputs.source_ref || github.ref_name || 'main' }}
           token: ${{ secrets.APEXPULSE_SOURCE_TOKEN }}
           path: source
           persist-credentials: false
@@ -256,7 +256,7 @@ jobs:
           retention-days: 14
 
       - name: Publish signed APK release
-        if: ${{ steps.gate.outputs.should_build == 'true' && (github.event_name == 'schedule' || github.event_name == 'push' || inputs.publish_release) }}
+        if: ${{ steps.gate.outputs.should_build == 'true' && (github.event_name == 'schedule' || (github.event_name == 'push' && github.ref == 'refs/heads/main') || inputs.publish_release) }}
         env:
           GH_TOKEN: ${{ github.token }}
           VERSION: ${{ steps.verify.outputs.version }}
@@ -264,7 +264,7 @@ jobs:
           APK_SHA256: ${{ steps.verify.outputs.sha256 }}
           APK_PATH: ${{ steps.verify.outputs.apk }}
           RELEASE_NOTES: ${{ inputs.release_notes }}
-          SOURCE_REF: ${{ inputs.source_ref || 'main' }}
+          SOURCE_REF: ${{ inputs.source_ref || github.ref_name || 'main' }}
         run: |
           set -euo pipefail
           RELEASE_NOTES="${RELEASE_NOTES:-ApexPulse $VERSION: corrected cockpit proportions and GT7 rev-bar scaling.}"
