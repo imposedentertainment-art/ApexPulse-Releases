@@ -1,4 +1,4 @@
-# Hosted production build requested after ApexPulse 1.6.2 was promoted to source main.
+# Publish ApexPulse 1.8.0 after its production-signed candidate passed hosted verification.
 name: Build and publish ApexPulse
 # Scheduled checks publish only after private ApexPulse main advances its app version.
 # Build and publish the promoted ApexPulse 1.5.0 app update.
@@ -49,7 +49,7 @@ on:
       release_notes:
         description: Release notes (used only when publishing)
         required: false
-        default: "ApexPulse 1.7.2: corrected cockpit proportions and GT7 rev-bar scaling."
+        default: "ApexPulse 1.8.0: redesigned cockpit responsiveness, expanded MFD telemetry, more reliable session recording, lap analysis and comparisons, CSV export, local vehicle profiles and configurable fallback shift alerts. GT7 telemetry fields still require real-session validation."
         type: string
 
 permissions:
