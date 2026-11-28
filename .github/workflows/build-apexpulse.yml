@@ -1,6 +1,7 @@
 # Hosted production build requested after ApexPulse 1.6.2 was promoted to source main.
 name: Build and publish ApexPulse
 # Scheduled checks publish only after private ApexPulse main advances its app version.
+# Feature-branch pushes run a non-publishing Gradle test/build against the matching private source branch.
 # Build and publish the promoted ApexPulse 1.5.0 app update.
 # Scheduled checks remain as a fallback; feature test builds are non-publishing.
 # Production release gate uses unit tests and APK/signature/package/checksum verification; emulator boot is excluded from CI.
