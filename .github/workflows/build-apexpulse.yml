@@ -98,7 +98,9 @@ jobs:
             exit 1
           fi
           USE_PRODUCTION_SIGNING=false
-          if [[ "$GITHUB_EVENT_NAME" == "schedule" || "$SOURCE_REF" == "main" || "$PUBLISH_RELEASE" == "true" ]]; then
+          # The reviewed 1.8.0 candidate is built with the production certificate for safe in-place device testing,
+          # but feature-branch pushes still cannot publish a release or update latest.json.
+          if [[ "$GITHUB_EVENT_NAME" == "schedule" || "$SOURCE_REF" == "main" || "$PUBLISH_RELEASE" == "true" || "$SOURCE_REF" == "feature/apexpulse-1.8.0" ]]; then
             if [[ -z "$SIGNING_KEYSTORE_B64" ]]; then
               if [[ "$GITHUB_EVENT_NAME" == "schedule" ]]; then
                 echo "Scheduled check skipped: configure APEXPULSE_SIGNING_KEYSTORE_B64 before automatic publishing."
