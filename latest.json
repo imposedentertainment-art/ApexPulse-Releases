@@ -1,8 +1,8 @@
 {
-  "version": "1.8.0",
-  "versionCode": 16,
+  "version": "1.8.1",
+  "versionCode": 17,
   "minimumVersion": "1.2.1",
-  "downloadUrl": "https://github.com/imposedentertainment-art/ApexPulse-Releases/releases/download/v1.8.0/ApexPulse-1.8.0.apk",
-  "sha256": "ea9d294b2108c834f5d9b420f7fec4fc0562f058f6fb95d43af73936ff7e0e3d",
-  "releaseNotes": "ApexPulse 1.8.0: corrected cockpit proportions and GT7 rev-bar scaling."
+  "downloadUrl": "https://github.com/imposedentertainment-art/ApexPulse-Releases/releases/download/v1.8.1/ApexPulse-1.8.1.apk",
+  "sha256": "e89ded034484f2f3b25649ec2bd01a77d82fdf46e96c3ae43cc14b97455db459",
+  "releaseNotes": "ApexPulse 1.8.1: corrected cockpit proportions and GT7 rev-bar scaling."
 }
