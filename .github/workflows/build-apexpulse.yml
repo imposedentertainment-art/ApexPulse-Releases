@@ -53,7 +53,7 @@ on:
       release_notes:
         description: Release notes (used only when publishing)
         required: false
-        default: "ApexPulse 2.0.0: local second-screen cockpit, telemetry replay, tyre/brake engineering analysis, optional race-engineer voice alerts, session race-control timeline and measured driver progression. Real-game and physical-device acceptance remain separate validation requirements."
+        default: "ApexPulse 2.0.1: Home-screen local second-screen controls, shareable session and driver statistics, and expanded live MFD diagnostics. Existing 2.0.0 telemetry analysis features are retained."
         type: string
 
 permissions:
@@ -271,7 +271,7 @@ jobs:
           SOURCE_REF: ${{ inputs.source_ref || 'main' }}
         run: |
           set -euo pipefail
-          RELEASE_NOTES="${RELEASE_NOTES:-ApexPulse $VERSION: simulator recovery, telemetry validation, safer session analysis and reliability improvements.}"
+          RELEASE_NOTES="${RELEASE_NOTES:-ApexPulse $VERSION: Home-screen second-screen controls, shareable session and driver statistics, and expanded live MFD diagnostics.}"
           [[ "$SOURCE_REF" == "main" ]] || { echo "::error::Publishing is only allowed from the private source repository's main branch."; exit 1; }
           CURRENT_CODE="$(jq -r '.versionCode // 0' latest.json)"
           CURRENT_VERSION="$(jq -r '.version // "0.0.0"' latest.json)"
