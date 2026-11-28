@@ -1,4 +1,4 @@
-# Publish ApexPulse 1.8.0 after its production-signed candidate passed hosted verification.
+# Publish ApexPulse releases after their production-signed candidates pass hosted verification.
 name: Build and publish ApexPulse
 # Scheduled checks publish only after private ApexPulse main advances its app version.
 # Build and publish the promoted ApexPulse 1.5.0 app update.
@@ -50,7 +50,7 @@ on:
       release_notes:
         description: Release notes (used only when publishing)
         required: false
-        default: "ApexPulse 1.8.0: redesigned cockpit responsiveness, expanded MFD telemetry, more reliable session recording, lap analysis and comparisons, CSV export, local vehicle profiles and configurable fallback shift alerts. GT7 telemetry fields still require real-session validation."
+        default: "ApexPulse 1.9.0: simulator recovery, persisted manual devices, validated telemetry channels, safer session analysis, updater integrity checks and cockpit reliability improvements. Real-game capture and physical-device validation remain separate acceptance requirements."
         type: string
 
 permissions:
@@ -268,7 +268,7 @@ jobs:
           SOURCE_REF: ${{ inputs.source_ref || 'main' }}
         run: |
           set -euo pipefail
-          RELEASE_NOTES="${RELEASE_NOTES:-ApexPulse $VERSION: corrected cockpit proportions and GT7 rev-bar scaling.}"
+          RELEASE_NOTES="${RELEASE_NOTES:-ApexPulse $VERSION: simulator recovery, telemetry validation, safer session analysis and reliability improvements.}"
           [[ "$SOURCE_REF" == "main" ]] || { echo "::error::Publishing is only allowed from the private source repository's main branch."; exit 1; }
           CURRENT_CODE="$(jq -r '.versionCode // 0' latest.json)"
           CURRENT_VERSION="$(jq -r '.version // "0.0.0"' latest.json)"
