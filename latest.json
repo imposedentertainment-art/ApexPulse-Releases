@@ -1,8 +1,8 @@
 {
-  "version": "2.0.1",
-  "versionCode": 20,
+  "version": "2.0.2",
+  "versionCode": 21,
   "minimumVersion": "1.2.1",
-  "downloadUrl": "https://github.com/imposedentertainment-art/ApexPulse-Releases/releases/download/v2.0.1/ApexPulse-2.0.1.apk",
-  "sha256": "545d48c97eb3c5114121f6d7e74577ba8ff137e2efa942e3d3c99a8af990b381",
-  "releaseNotes": "ApexPulse 2.0.1: Home-screen second-screen controls, shareable session and driver statistics, and expanded live MFD diagnostics."
+  "downloadUrl": "https://github.com/imposedentertainment-art/ApexPulse-Releases/releases/download/v2.0.2/ApexPulse-2.0.2.apk",
+  "sha256": "6449409557804fca4ddc8a4b0f5360fd2f089b9b69f5a4d16caa21942942abea",
+  "releaseNotes": "ApexPulse 2.0.2: Home-screen second-screen controls, shareable session and driver statistics, and expanded live MFD diagnostics."
 }
