@@ -29,6 +29,7 @@ name: Build and publish ApexPulse
 # Recheck Home preview navigation after exposing the offline cockpit entry point.
 # Build and test the production-promotion branch without publishing on push.
 # Re-run after removing a duplicate best-lap test-fixture declaration.
+# Validate ApexPulse 1.8.1 cockpit and MFD UX changes on the release runner.
 
 on:
   # Start promptly after workflow config updates, but only build when a newer source version exists.
