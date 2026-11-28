@@ -1,8 +1,8 @@
 {
-  "version": "1.7.0",
-  "versionCode": 13,
+  "version": "1.7.1",
+  "versionCode": 14,
   "minimumVersion": "1.2.1",
-  "downloadUrl": "https://github.com/imposedentertainment-art/ApexPulse-Releases/releases/download/v1.7.0/ApexPulse-1.7.0.apk",
-  "sha256": "65ff102061de839b86603975df5fa0c1bf1ad55e5b8a42022cb4cefbe9dcc513",
-  "releaseNotes": "ApexPulse 1.7.0: landscape race cockpit, 24-segment rev display and MFD redesign."
+  "downloadUrl": "https://github.com/imposedentertainment-art/ApexPulse-Releases/releases/download/v1.7.1/ApexPulse-1.7.1.apk",
+  "sha256": "a3b39c0fd4366463d8b54763232e4a875823836430bf13fabdf521f3407639b1",
+  "releaseNotes": "ApexPulse 1.7.1: racing cockpit rebuild, GT7 shift-light repair and MFD improvements."
 }
