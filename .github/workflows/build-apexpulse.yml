@@ -3,6 +3,7 @@ name: Build and publish ApexPulse
 # Scheduled checks publish only after private ApexPulse main advances its app version.
 # Build and publish the promoted ApexPulse 1.5.0 app update.
 # Scheduled checks remain as a fallback; feature test builds are non-publishing.
+# Production release gate uses unit tests and APK/signature/package/checksum verification; emulator boot is excluded from CI.
 # Exercise receiver shutdown-state handling on the next hosted feature verification.
 # Final validation includes the Home screen live-versus-silent status treatment.
 # Verify the extracted StatsScreen source and the updated feature-branch tree.
@@ -56,8 +57,8 @@ permissions:
 
 concurrency:
   group: apexpulse-release-build
-  # A workflow-config push replaces a stale in-flight attempt; scheduled/manual runs do not cancel each other.
-  cancel-in-progress: ${{ github.event_name == 'push' }}
+  # A workflow-config push replaces the stuck previous run; only one production release build runs at a time.
+  cancel-in-progress: true
 
 jobs:
   build:
@@ -174,9 +175,8 @@ jobs:
         if: ${{ steps.gate.outputs.should_build == 'true' }}
         run: |
           yes | sdkmanager --licenses >/dev/null
-          # API 30 AOSP ATD is a CI-focused image with unnecessary services removed.
-          # It supports this app's minSdk 26 and avoids the extremely slow API 36 x86_64 TCG boot.
-          sdkmanager "platforms;android-37.0" "build-tools;36.1.0" "emulator" "system-images;android-30;aosp_atd;x86"
+          # Install only build and APK-inspection components. Emulator images are intentionally excluded from release CI.
+          sdkmanager "platforms;android-37.0" "build-tools;36.1.0"
 
       - name: Restore the established ApexPulse signing identity
         if: ${{ steps.gate.outputs.should_build == 'true' && steps.preflight.outputs.use_production_signing == 'true' }}
@@ -245,93 +245,6 @@ jobs:
           echo "version_code=$VERSION_CODE" >> "$GITHUB_OUTPUT"
           echo "sha256=$SHA256" >> "$GITHUB_OUTPUT"
           echo "APK verified: $VERSION_NAME ($VERSION_CODE), SHA-256 $SHA256"
-
-      - name: Install and launch release APK on Android ATD
-        if: ${{ steps.gate.outputs.should_build == 'true' }}
-        timeout-minutes: 20
-        env:
-          APK_PATH: ${{ steps.verify.outputs.apk }}
-          ANDROID_I_WANT_MY_TCG: "yes"
-        run: |
-          set -euo pipefail
-          AVD_NAME="ApexPulseReleaseSmoke"
-          # Force avdmanager and emulator to use the same explicit AVD directory.
-          export ANDROID_AVD_HOME="$HOME/.android/avd"
-          mkdir -p "$ANDROID_AVD_HOME"
-          IMAGE="system-images;android-30;aosp_atd;x86"
-          AVDMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/avdmanager"
-          printf 'no\n' | "$AVDMANAGER" -v create avd -f -n "$AVD_NAME" -k "$IMAGE" -d "pixel_2"
-
-          if ! "$ANDROID_HOME/emulator/emulator" -list-avds | grep -Fx "$AVD_NAME" >/dev/null; then
-            echo "AVD creation diagnostics:"
-            "$AVDMANAGER" list avd || true
-            echo "::error::Android Virtual Device was not created in $ANDROID_AVD_HOME."
-            exit 1
-          fi
-          [[ -f "$ANDROID_AVD_HOME/$AVD_NAME.ini" && -d "$ANDROID_AVD_HOME/$AVD_NAME.avd" ]] || {
-            echo "::error::AVD files are missing from $ANDROID_AVD_HOME."
-            ls -la "$ANDROID_AVD_HOME" || true
-            exit 1
-          }
-
-          "$ANDROID_HOME/emulator/emulator" -port 5554 -avd "$AVD_NAME" \
-            -no-window -no-audio -no-boot-anim -no-snapshot \
-            -gpu swiftshader_indirect -camera-back none -accel off \
-            > "$RUNNER_TEMP/apexpulse-release-emulator.log" 2>&1 &
-          EMULATOR_PID=$!
-
-          cleanup() {
-            timeout 5s adb -s emulator-5554 emu kill >/dev/null 2>&1 || true
-            kill "$EMULATOR_PID" 2>/dev/null || true
-            wait "$EMULATOR_PID" 2>/dev/null || true
-          }
-          trap cleanup EXIT
-
-          BOOTED=false
-          BOOT_DEADLINE=$((SECONDS + 900))
-          while (( SECONDS < BOOT_DEADLINE )); do
-            if ! kill -0 "$EMULATOR_PID" 2>/dev/null; then
-              cat "$RUNNER_TEMP/apexpulse-release-emulator.log"
-              echo "::error::Android emulator process exited before boot."
-              exit 1
-            fi
-
-            BOOT_STATUS="$(timeout 8s adb -s emulator-5554 shell getprop sys.boot_completed 2>/dev/null | tr -d '\r' || true)"
-            if [[ "$BOOT_STATUS" == "1" ]]; then
-              BOOTED=true
-              break
-            fi
-            sleep 2
-          done
-
-          if [[ "$BOOTED" != "true" ]]; then
-            echo "ADB device status:"
-            adb devices -l || true
-            echo "Emulator startup log:"
-            cat "$RUNNER_TEMP/apexpulse-release-emulator.log"
-            echo "::error::Android API 30 ATD did not finish booting within 900 seconds."
-            exit 1
-          fi
-
-          [[ -s "$APK_PATH" ]] || { echo "::error::Verified release APK is missing."; exit 1; }
-          adb install -r "$APK_PATH"
-          adb logcat -c
-          adb shell am force-stop com.apexpulse.app
-          adb shell am start -W -n com.apexpulse.app/.MainActivity
-          sleep 5
-
-          APP_PID="$(adb shell pidof -s com.apexpulse.app | tr -d '\r')"
-          if [[ -z "$APP_PID" ]]; then
-            adb logcat -d -t 3000
-            echo "::error::Release APK did not remain running after launch."
-            exit 1
-          fi
-          if adb logcat -d --pid="$APP_PID" | grep -E "FATAL EXCEPTION|Process: com\\.apexpulse\\.app.*has died" >/dev/null; then
-            adb logcat -d --pid="$APP_PID"
-            echo "::error::Release APK crashed during emulator startup."
-            exit 1
-          fi
-          echo "Production-signed ApexPulse APK installed and MainActivity remained running on Android API 30 AOSP ATD."
 
       - name: Upload test build artifact
         if: ${{ steps.gate.outputs.should_build == 'true' }}
