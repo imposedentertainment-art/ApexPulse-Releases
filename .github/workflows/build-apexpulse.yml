@@ -2,6 +2,7 @@
 name: Build and publish ApexPulse
 # Scheduled checks publish only after private ApexPulse main advances its app version.
 # Feature-branch pushes run a non-publishing Gradle test/build against the matching private source branch.
+# Rebuild on each source promotion so the artifact always reflects the latest private feature-branch HEAD.
 # Verify per-lap CSV analytics, local vehicle profiles and configurable shift-alert settings.
 # Re-run after correcting the clamped fallback-threshold boundary assertion.
 # Verify completed-lap timing and lap-consistency analytics.
