@@ -2,7 +2,7 @@
 
 This is the official public distribution repository for **ApexPulse**, the native Android sim-racing application from Imposed Entertainment.
 
-> **Release status:** The repository is prepared for distribution. No official APK release is published until a signed build has passed the release checks below.
+**Current stable release:** [ApexPulse 2.0.0](https://github.com/imposedentertainment-art/ApexPulse-Releases/releases/tag/v2.0.0) — signed APK published; in-app update manifest is live.
 
 ## Download ApexPulse
 
@@ -17,7 +17,7 @@ ApexPulse can check this repository for optional updates using the public manife
 
 `https://raw.githubusercontent.com/imposedentertainment-art/ApexPulse-Releases/main/latest.json`
 
-The manifest is intentionally not present until the first verified APK has been published. It will contain the release version, Android version code, minimum supported version (when applicable), exact APK download URL, SHA-256 checksum, and release notes.
+The manifest is live and contains the current release version, Android version code, minimum supported version, exact APK download URL, SHA-256 checksum, and release notes.
 
 The app verifies the downloaded file before handing it to Android's package installer. Android still requires the user to approve installation. Updates must retain the ApexPulse package ID and signing identity.
 
@@ -32,10 +32,11 @@ Official APKs are distributed as GitHub Release assets rather than committed to 
 1. Built from a reviewed source commit in the private [ApexPulse source repository](https://github.com/imposedentertainment-art/ApexPulse).
 2. Signed with the established ApexPulse signing key.
 3. Checked for package ID, version code/name, APK alignment, and signature validity.
-4. Installed over an existing build to verify upgrade compatibility and basic device operation.
+4. Built and verified by the hosted workflow, including unit tests, APK metadata, alignment and signing-certificate checks.
 5. Hashed with SHA-256.
 6. Uploaded as a GitHub Release asset and downloaded again for independent checksum verification.
 7. Reflected in `latest.json` only after the uploaded asset has passed verification.
+8. Physical in-place upgrade and hardware acceptance remain separate checks on a real Android device.
 
 See [RELEASE-CHECKLIST.md](RELEASE-CHECKLIST.md) for the publication gates and [BUILD-SETUP.md](BUILD-SETUP.md) for the one-time setup of the hosted build and in-app publishing workflow. The workflow runs on this public distribution repository so standard hosted runners do not consume the private source repository's Actions allowance.
 
