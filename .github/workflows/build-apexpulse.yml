@@ -6,7 +6,7 @@
 # Rebuild the 2.0.0 candidate after correcting local second-screen navigation wiring.
 # Re-run 2.0.0 after correcting the tyre-engineering invalid-data regression fixture.
 name: Build and publish ApexPulse
-# Scheduled checks publish only after private ApexPulse main advances its app version.
+# 2.3.0 promotion: check merged private source main and publish only after the existing signed-release verification gate.
 # Build and publish the promoted ApexPulse 1.5.0 app update.
 # Scheduled checks remain as a fallback; feature test builds are non-publishing.
 # Production release gate uses unit tests and APK/signature/package/checksum verification; emulator boot is excluded from CI.
