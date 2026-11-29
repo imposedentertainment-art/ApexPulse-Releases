@@ -1,8 +1,8 @@
 {
-  "version": "2.2.0",
-  "versionCode": 23,
+  "version": "2.3.0",
+  "versionCode": 24,
   "minimumVersion": "1.2.1",
-  "downloadUrl": "https://github.com/imposedentertainment-art/ApexPulse-Releases/releases/download/v2.2.0/ApexPulse-2.2.0.apk",
-  "sha256": "5b5704077e325be54ff9d29d38d79fee7712e61898d6cc8561e9553bda7b6463",
-  "releaseNotes": "ApexPulse 2.2.0: In-app release checking and verified APK installation, alongside simulator telemetry, the MFD and external cockpit features."
+  "downloadUrl": "https://github.com/imposedentertainment-art/ApexPulse-Releases/releases/download/v2.3.0/ApexPulse-2.3.0.apk",
+  "sha256": "46b2021f71867841b5126e85cc4262d82ee6f6ea09df41edc2686e8895e1dc39",
+  "releaseNotes": "ApexPulse 2.3.0: In-app release checking and verified APK installation, alongside simulator telemetry, the MFD and external cockpit features."
 }
